@@ -598,3 +598,28 @@ a {
     animation: none;
   }
 }
+
+/* Kids page -------------------------------------------------------------- */
+
+.kids-note {
+  margin: 0 0 0.75rem;
+  font-size: 15px;
+  color: var(--c-muted);
+}
+
+.kids-steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.kids-steps li + li {
+  margin-top: 0.4rem;
+}
+
+.kids-steps a {
+  text-decoration: underline;
+  text-decoration-color: var(--c-border-strong);
+  text-underline-offset: 2px;
+}

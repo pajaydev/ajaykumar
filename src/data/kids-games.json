@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "feed-the-monster",
+    "emoji": "👾",
+    "title": "Feed the Monster",
+    "desc": "The monster asks for a food by name or colour, a shape cookie, an animal friend, or “two apples”, and she drags or taps it into his mouth. Five right answers wins a sticker.",
+    "pills": ["Colours", "Shapes", "Animals", "Counting"]
+  },
+  {
+    "slug": "balloon-sky",
+    "emoji": "🎈",
+    "title": "Balloon Sky",
+    "desc": "Balloons float up past a little plane. Pop the red ones, find the number 3, find the letter B (“B is for ball”), or pop three and count along. Ends in a balloon party.",
+    "pills": ["Colours", "Numbers", "Letters", "Counting"]
+  }
+]

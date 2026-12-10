@@ -1,0 +1,383 @@
+:root {
+  --ink: #2f3e46;
+  --paper: #fdf1d6;
+  --monster: #6cc5a0;
+  /* sized off whichever of width/height is tighter, so a phone on its side still fits */
+  --food: clamp(3rem, min(14vw, 15vh), 6rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Chalkboard SE", "Comic Sans MS", "Marker Felt", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+#game {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 20px;
+}
+
+#stars {
+  font-size: 2rem;
+  letter-spacing: 0.2em;
+}
+
+#stars span {
+  opacity: 0.2;
+  transition: opacity 0.3s;
+}
+
+#stars span.on {
+  opacity: 1;
+}
+
+#bubble {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 3.2rem;
+  padding: 8px 22px;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  font-size: clamp(1.1rem, 4vw, 1.8rem);
+  text-align: center;
+}
+
+#bubble .dot {
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+}
+
+/* ---- monster ---- */
+
+#monster {
+  --size: min(40vh, 62vw);
+  position: relative;
+  width: var(--size);
+  height: calc(var(--size) * 0.9);
+  margin-top: calc(var(--size) * 0.12);
+}
+
+#monster .body {
+  position: absolute;
+  inset: 0;
+  background: var(--monster);
+  border: 5px solid var(--ink);
+  border-radius: 48% 52% 45% 55% / 55% 55% 45% 45%;
+}
+
+.horn {
+  position: absolute;
+  top: -13%;
+  width: 13%;
+  height: 28%;
+  background: #f4a259;
+  border: 5px solid var(--ink);
+  border-radius: 60% 60% 0 0;
+}
+
+.horn.left {
+  left: 17%;
+  transform: rotate(-20deg);
+}
+
+.horn.right {
+  right: 17%;
+  transform: rotate(20deg);
+}
+
+.eye {
+  position: absolute;
+  top: 17%;
+  width: 23%;
+  aspect-ratio: 1;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+}
+
+.eye.left {
+  left: 20%;
+}
+
+.eye.right {
+  right: 20%;
+}
+
+.pupil {
+  position: absolute;
+  top: 30%;
+  left: 30%;
+  width: 40%;
+  height: 40%;
+  background: var(--ink);
+  border-radius: 50%;
+  transform: translate(var(--px, 0%), var(--py, 0%));
+  transition: transform 0.08s linear;
+}
+
+.mouth {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  width: 46%;
+  height: 11%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  background: #7a2e3b;
+  border: 4px solid var(--ink);
+  border-radius: 12px 12px 999px 999px;
+  transition: height 0.15s ease-out;
+}
+
+#monster.hungry .mouth {
+  height: 32%;
+}
+
+.tooth {
+  position: absolute;
+  top: 0;
+  width: 16%;
+  height: calc(var(--size) * 0.045);
+  background: #fff;
+  border-radius: 0 0 5px 5px;
+}
+
+.tooth.left {
+  left: 26%;
+}
+
+.tooth.right {
+  right: 26%;
+}
+
+/* ---- food tray ---- */
+
+#tray {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 4vw, 40px);
+  min-height: calc(var(--food) * 1.25 + 22px);
+  min-width: min(92vw, 560px);
+  padding: 6px 20px;
+  background: #e9c891;
+  border: 5px solid var(--ink);
+  border-radius: 28px;
+}
+
+.food {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--food);
+  line-height: 1.25;
+  cursor: grab;
+  touch-action: none;
+}
+
+.food svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  margin: 0.125em 0;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.food.held,
+.food.friend {
+  position: relative;
+  z-index: 5;
+}
+
+.food.held {
+  cursor: grabbing;
+}
+
+.food.back {
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.food.fly {
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+  transition: transform 0.35s ease-in;
+}
+
+.food.eaten {
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.25s ease-in,
+    opacity 0.25s ease-in;
+}
+
+/* phone held sideways */
+@media (max-height: 480px) {
+  #game {
+    padding: 6px 16px 10px;
+  }
+
+  #stars {
+    font-size: 1.3rem;
+  }
+
+  #bubble {
+    min-height: 0;
+    padding: 2px 18px;
+    font-size: 1.1rem;
+    border-width: 3px;
+  }
+}
+
+/* ---- start screen ---- */
+
+#start {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: var(--paper);
+}
+
+#start h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 9vw, 4rem);
+}
+
+#play {
+  padding: 18px 48px;
+  font: inherit;
+  font-size: 2rem;
+  color: var(--ink);
+  background: var(--monster);
+  border: 5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 6px 0 var(--ink);
+  cursor: pointer;
+}
+
+#play:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+/* ---- party ---- */
+
+.confetti {
+  position: fixed;
+  top: -3rem;
+  font-size: 2.2rem;
+  pointer-events: none;
+  animation: fall 2.6s linear forwards;
+}
+
+.heart {
+  position: fixed;
+  z-index: 6;
+  font-size: 3rem;
+  pointer-events: none;
+  animation: float-up 1.4s ease-out forwards;
+}
+
+@keyframes float-up {
+  from {
+    transform: translate(-50%, 0) scale(0.4);
+  }
+  to {
+    transform: translate(-50%, -140px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(115vh) rotate(360deg);
+  }
+}
+
+/* ---- counting rings ---- */
+
+#bubble .rings {
+  display: flex;
+  gap: 6px;
+}
+
+#bubble .rings i {
+  width: 0.9em;
+  height: 0.9em;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+#bubble .rings i.on {
+  background: var(--monster);
+  transform: scale(1.2);
+}
+
+/* ---- stickers ---- */
+
+#stickers {
+  max-width: min(90vw, 640px);
+  font-size: 2rem;
+  line-height: 1.4;
+  text-align: center;
+  word-spacing: 0.15em;
+}
+
+.sticker {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 7;
+  font-size: min(40vw, 40vh);
+  pointer-events: none;
+  animation: sticker 3.6s ease-in-out forwards;
+}
+
+@keyframes sticker {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(-30deg);
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1.1) rotate(8deg);
+  }
+  30%,
+  80% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.3) translateY(60vh);
+    opacity: 0;
+  }
+}

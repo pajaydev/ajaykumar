@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no"
+    />
+    <meta name="theme-color" content="#fdf1d6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Feed the Monster</title>
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../icon-180.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="game">
+      <div id="stars" aria-hidden="true"></div>
+      <div id="bubble"></div>
+
+      <div id="monster">
+        <div class="horn left"></div>
+        <div class="horn right"></div>
+        <div class="body">
+          <div class="eye left"><div class="pupil"></div></div>
+          <div class="eye right"><div class="pupil"></div></div>
+          <div class="mouth">
+            <div class="tooth left"></div>
+            <div class="tooth right"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tray"></div>
+    </main>
+
+    <div id="start">
+      <h1>Feed the Monster</h1>
+      <button id="play">▶ Play</button>
+      <div id="stickers" hidden></div>
+    </div>
+
+    <script src="game.js"></script>
+    <!-- Offline support and the home button, only there when it's on the website. -->
+    <script src="../kids.js" defer></script>
+  </body>
+</html>

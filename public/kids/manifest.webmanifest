@@ -1,0 +1,20 @@
+{
+  "name": "Kids Games",
+  "short_name": "Kids Games",
+  "description": "Little learning games that work offline.",
+  "start_url": "/kids/play/index.html",
+  "scope": "/kids/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdf1d6",
+  "theme_color": "#8fd3f4",
+  "icons": [
+    { "src": "/kids/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    {
+      "src": "/kids/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

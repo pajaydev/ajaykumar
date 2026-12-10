@@ -36,3 +36,11 @@ title: "Post title"
 
 The `path` value is the URL the post is published at. Images go in
 `public/blog/<year>/<slug>/` and are referenced by absolute path.
+
+## Kids games
+
+`/kids/` lists little games for my daughter. Each game is plain HTML/JS in
+`public/kids/<game>/`, with nothing to build. `public/kids/play/` is the
+launcher she uses: big tiles and no links out. `public/kids/sw.js` caches it
+all for offline play. Add a new game to `GAMES` in `sw.js`, to
+`src/data/kids-games.json`, and as a tile in `public/kids/play/index.html`.
